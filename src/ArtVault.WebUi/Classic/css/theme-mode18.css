@@ -1,0 +1,38 @@
+body.theme-mode18 #profile-switch button.on {
+  color: var(--accent);
+  background: transparent;
+  border-color: transparent;
+}
+/* Mode 18+ theme override — rose accents from ArtVault_18/public/css/artvault.css */
+body.theme-mode18 {
+  --bg: #0a0a0b;
+  --bg2: #111113;
+  --bg3: #18181c;
+  --border: #2a2a30;
+  --bhi: #454550;
+  --text: #d4d4dc;
+  --dim: #6a6a78;
+  --faint: #3a3a44;
+  --accent: #c8627a;
+  --red: #c06060;
+  --green: #60a080;
+  --heart: #d46060;
+  --ake: #e86090;
+  --ww: #60c8c0;
+  --gi: #80c870;
+  --hsr: #c070d8;
+  --zzz: #f0d060;
+}
+body.theme-mode18 #topbar {
+  background: rgba(10, 10, 11, 0.96);
+}
+body.theme-mode18 #add-btn {
+  color: #1a000a;
+}
+body.theme-mode18 #logo .logo-mark {
+  color: var(--accent);
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-left: 4px;
+  opacity: 0.95;
+}

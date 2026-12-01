@@ -1,0 +1,43 @@
+<UserControl x:Class="ArtVault.Presentation.Views.GamesGridView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+      <TextBlock Text="Игры" Style="{StaticResource SectionHeaderText}" Margin="4,8,0,16"/>
+      <ItemsControl ItemsSource="{Binding Games}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Button Style="{StaticResource GameTileButtonStyle}"
+                    AutomationProperties.AutomationId="{Binding Id, StringFormat=GameTile_{0}}"
+                    Command="{Binding DataContext.OpenGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    CommandParameter="{Binding}">
+              <StackPanel>
+                <TextBlock Text="{Binding Id}" FontSize="32" FontWeight="SemiBold"
+                           FontFamily="{StaticResource UiFont}"
+                           Foreground="{Binding AccentBrush}"
+                           Typography.Capitals="AllSmallCaps"/>
+                <TextBlock Text="{Binding Name}" FontSize="13" Margin="0,6,0,12"
+                           FontFamily="{StaticResource UiFont}"
+                           Foreground="{DynamicResource DimBrush}"
+                           Typography.Capitals="AllSmallCaps"/>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock FontSize="11" Foreground="{DynamicResource FaintBrush}" Margin="0,0,14,0">
+                    <Run Text="{Binding ArtCount, Mode=OneWay}" Foreground="{DynamicResource DimBrush}"/>
+                    <Run Text=" артов"/>
+                  </TextBlock>
+                  <TextBlock FontSize="11" Foreground="{DynamicResource FaintBrush}">
+                    <Run Text="{Binding CharacterCount, Mode=OneWay}" Foreground="{DynamicResource DimBrush}"/>
+                    <Run Text=" перс."/>
+                  </TextBlock>
+                </StackPanel>
+              </StackPanel>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

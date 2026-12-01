@@ -1,0 +1,12 @@
+<UserControl x:Class="ArtVault.Presentation.Views.CharacterDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:ArtVault.Presentation.Controls">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Margin="4,8,0,12">
+      <TextBlock Text="{Binding CharacterName}" Style="{StaticResource SectionHeaderText}"/>
+      <TextBlock Text="{Binding GameName}" Foreground="{DynamicResource DimBrush}" Margin="0,4,0,0"/>
+    </StackPanel>
+    <ctrl:ArtGalleryControl Gallery="{Binding Gallery}" TileClickCommand="{Binding OpenLightboxCommand}"/>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,294 @@
+<UserControl x:Class="ArtVault.Presentation.Views.ShellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ArtVault.Presentation.ViewModels"
+             xmlns:views="clr-namespace:ArtVault.Presentation.Views"
+             Background="{DynamicResource BgBrush}">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/ArtVault.Presentation;component/Styles/CommonStyles.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+
+      <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+        <views:HomeView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:AllArtsViewModel}">
+        <views:AllArtsView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:GamesGridViewModel}">
+        <views:GamesGridView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:GameDetailViewModel}">
+        <views:GameDetailView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:CharacterDetailViewModel}">
+        <views:CharacterDetailView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:FoldersViewModel}">
+        <views:FoldersView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:FolderArtsViewModel}">
+        <views:FolderArtsView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:TagsViewModel}">
+        <views:TagsView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:TagArtsViewModel}">
+        <views:TagArtsView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:FavoritesViewModel}">
+        <views:FavoritesView/>
+      </DataTemplate>
+
+      <Style x:Key="NavButtonStyle" TargetType="Button" BasedOn="{StaticResource TopNavButtonStyle}">
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding IsNavAllActive}" Value="True">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="NavGamesStyle" TargetType="Button" BasedOn="{StaticResource TopNavButtonStyle}">
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding IsNavGamesActive}" Value="True">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="NavFoldersStyle" TargetType="Button" BasedOn="{StaticResource TopNavButtonStyle}">
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding IsNavFoldersActive}" Value="True">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="NavTagsStyle" TargetType="Button" BasedOn="{StaticResource TopNavButtonStyle}">
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding IsNavTagsActive}" Value="True">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+      <Style x:Key="NavFavsStyle" TargetType="Button" BasedOn="{StaticResource TopNavButtonStyle}">
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding IsNavFavsActive}" Value="True">
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Grid AutomationProperties.AutomationId="ShellRoot"
+        Tag="{Binding CaptureSection}">
+    <DockPanel>
+      <!-- Topbar -->
+      <Border DockPanel.Dock="Top" Background="{DynamicResource TopbarBrush}"
+              AutomationProperties.AutomationId="TopbarRoot"
+              BorderBrush="{DynamicResource BorderBrushToken}" BorderThickness="0,0,0,1" Padding="20,0" Height="56">
+        <DockPanel LastChildFill="True">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Cursor="Hand"
+                      MouseLeftButtonUp="Logo_OnClick" AutomationProperties.AutomationId="LogoRoot">
+            <TextBlock FontSize="24" FontWeight="Light" FontFamily="{StaticResource DisplayFont}"
+                       Foreground="{DynamicResource AccentBrush}" Text="{Binding LogoPrimary}"/>
+            <TextBlock FontSize="18" FontWeight="Light" FontFamily="{StaticResource DisplayFont}"
+                       Foreground="{DynamicResource DimBrush}" Text="{Binding LogoSecondary}" Margin="2,4,0,0"/>
+            <TextBlock FontSize="15" FontFamily="{StaticResource UiFont}"
+                       Foreground="{DynamicResource AccentBrush}" Opacity="0.9"
+                       Text="{Binding LogoMark}" Margin="2,6,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <Border Margin="8,0,0,0"
+                    Visibility="{Binding ShowProfileSwitcher, Converter={StaticResource BoolToVis}}"
+                    Background="{DynamicResource Bg3Brush}" BorderBrush="{DynamicResource BorderBrushToken}"
+                    BorderThickness="1" Padding="2">
+              <StackPanel Orientation="Horizontal">
+                <Button Content="Classic" Padding="10,4" Command="{Binding SelectClassicCommand}" BorderThickness="0" Cursor="Hand"
+                        AutomationProperties.AutomationId="ModeClassic">
+                  <Button.Style>
+                    <Style TargetType="Button">
+                      <Setter Property="Background" Value="Transparent"/>
+                      <Setter Property="Foreground" Value="{DynamicResource DimBrush}"/>
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsClassicSelected}" Value="True">
+                          <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                          <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Button.Style>
+                </Button>
+                <Button Content="16+" Padding="10,4" Command="{Binding SelectMode16Command}" BorderThickness="0" Cursor="Hand"
+                        AutomationProperties.AutomationId="Mode16">
+                  <Button.Style>
+                    <Style TargetType="Button">
+                      <Setter Property="Background" Value="Transparent"/>
+                      <Setter Property="Foreground" Value="{DynamicResource DimBrush}"/>
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsMode16Selected}" Value="True">
+                          <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                          <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Button.Style>
+                </Button>
+                <Button Content="18+" Padding="10,4" Command="{Binding SelectMode18Command}" BorderThickness="0" Cursor="Hand"
+                        AutomationProperties.AutomationId="Mode18">
+                  <Button.Style>
+                    <Style TargetType="Button">
+                      <Setter Property="Background" Value="Transparent"/>
+                      <Setter Property="Foreground" Value="{DynamicResource DimBrush}"/>
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsMode18Selected}" Value="True">
+                          <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                          <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}"/>
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Button.Style>
+                </Button>
+              </StackPanel>
+            </Border>
+
+            <ToggleButton Margin="8,0,0,0" Padding="8,4"
+                          Visibility="{Binding ShowHiddenToggle, Converter={StaticResource BoolToVis}}"
+                          IsChecked="{Binding ShowHiddenTaggedArts}"
+                          ToolTip="Показать скрытые арты"
+                          Background="{DynamicResource Bg3Brush}" BorderBrush="{DynamicResource BorderBrushToken}">
+              <TextBlock Text="👁" FontSize="14"/>
+            </ToggleButton>
+
+            <Button Content="+ Добавить" Margin="8,0,0,0" Style="{StaticResource AccentAddButton}"
+                    Command="{Binding DisabledAddCommand}"
+                    AutomationProperties.AutomationId="AddButton"/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Content="Все арты" Command="{Binding NavigateAllArtsCommand}" Style="{StaticResource NavButtonStyle}"
+                    AutomationProperties.AutomationId="NavAll"/>
+            <Button Content="По играм" Command="{Binding NavigateGamesCommand}" Style="{StaticResource NavGamesStyle}"
+                    AutomationProperties.AutomationId="NavGames"/>
+            <Button Content="Папки" Command="{Binding NavigateFoldersCommand}" Style="{StaticResource NavFoldersStyle}"
+                    AutomationProperties.AutomationId="NavFolders"/>
+            <Button Content="Теги" Command="{Binding NavigateTagsCommand}" Style="{StaticResource NavTagsStyle}"
+                    AutomationProperties.AutomationId="NavTags"/>
+            <Button Content="❤" Command="{Binding NavigateFavoritesCommand}" Style="{StaticResource NavFavsStyle}"
+                    AutomationProperties.AutomationId="NavFavs"/>
+          </StackPanel>
+
+          <Button DockPanel.Dock="Left" Margin="16,0,8,0" VerticalAlignment="Center"
+                  Visibility="{Binding CanGoBack, Converter={StaticResource BoolToVis}}"
+                  Command="{Binding GoBackCommand}" Content="← Назад"
+                  Background="Transparent" BorderThickness="0" Foreground="{DynamicResource DimBrush}" Cursor="Hand"/>
+
+          <Border DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center"
+                  AutomationProperties.AutomationId="SearchRoot"
+                  Background="{DynamicResource Bg3Brush}" BorderBrush="{DynamicResource BorderBrushToken}" BorderThickness="1"
+                  MinWidth="180" Padding="8,4">
+            <DockPanel LastChildFill="True">
+              <TextBlock Text="⌕" DockPanel.Dock="Left" Foreground="{DynamicResource DimBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+              <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                       Background="Transparent" BorderThickness="0"
+                       Foreground="{DynamicResource TextBrush}"
+                       CaretBrush="{DynamicResource AccentBrush}">
+                <TextBox.Style>
+                  <Style TargetType="TextBox">
+                    <Setter Property="Tag" Value="{Binding SearchPlaceholder}"/>
+                    <Style.Triggers>
+                      <Trigger Property="Text" Value="">
+                        <Setter Property="Background">
+                          <Setter.Value>
+                            <VisualBrush Stretch="None" AlignmentX="Left">
+                              <VisualBrush.Visual>
+                                <TextBlock Text="{Binding SearchPlaceholder, RelativeSource={RelativeSource AncestorType=UserControl}, Path=DataContext.SearchPlaceholder}"
+                                           Foreground="{DynamicResource FaintBrush}"/>
+                              </VisualBrush.Visual>
+                            </VisualBrush>
+                          </Setter.Value>
+                        </Setter>
+                      </Trigger>
+                    </Style.Triggers>
+                  </Style>
+                </TextBox.Style>
+              </TextBox>
+            </DockPanel>
+          </Border>
+        </DockPanel>
+      </Border>
+
+      <!-- Breadcrumb -->
+      <Border DockPanel.Dock="Top" Padding="20,8" Background="{DynamicResource BgBrush}"
+              AutomationProperties.AutomationId="BreadcrumbRoot"
+              BorderBrush="{DynamicResource BorderBrushToken}" BorderThickness="0,0,0,1">
+        <ItemsControl ItemsSource="{Binding Breadcrumbs}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal"/>
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="›" Foreground="{DynamicResource FaintBrush}" Margin="6,0"
+                           Visibility="{Binding IsCurrent, Converter={StaticResource InverseBoolToVis}}"/>
+                <TextBlock Text="{Binding Label}" Margin="0,0,2,0">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                      <Setter Property="Foreground" Value="{DynamicResource DimBrush}"/>
+                      <Setter Property="Cursor" Value="Hand"/>
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                          <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                          <Setter Property="Cursor" Value="Arrow"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding NavigateTo}" Value="{x:Null}">
+                          <Setter Property="Cursor" Value="Arrow"/>
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                  <TextBlock.InputBindings>
+                    <MouseBinding MouseAction="LeftClick"
+                                  Command="{Binding DataContext.BreadcrumbNavigateCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                  CommandParameter="{Binding}"/>
+                  </TextBlock.InputBindings>
+                </TextBlock>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Border>
+
+      <!-- Content -->
+      <Grid Margin="24,24" AutomationProperties.AutomationId="ContentRoot">
+        <ContentControl Content="{Binding CurrentContent}"/>
+        <TextBlock x:Name="DebugRealizedBlock" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                   Foreground="{DynamicResource FaintBrush}" FontSize="10"
+                   Text="{Binding GalleryRealizedCount, StringFormat=realized: {0}}"/>
+        <TextBlock Text="{Binding StatusText}" HorizontalAlignment="Center" VerticalAlignment="Top"
+                   Foreground="{DynamicResource DimBrush}" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Bottom" FontSize="10"
+                   Foreground="{DynamicResource FaintBrush}" Opacity="0.01"
+                   AutomationProperties.AutomationId="CaptureState"
+                   AutomationProperties.Name="{Binding IsCaptureReady, StringFormat='ready={}{0}'}"
+                   Text="{Binding IsCaptureReady, StringFormat='ready={}{0}'}"
+                   Tag="{Binding CaptureSection}"/>
+        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,14" FontSize="10"
+                   Foreground="{DynamicResource FaintBrush}" Opacity="0.01"
+                   AutomationProperties.AutomationId="DiagnosticsState"
+                   AutomationProperties.Name="{Binding DiagnosticsLine}"
+                   Text="{Binding DiagnosticsLine}"/>
+      </Grid>
+    </DockPanel>
+
+    <!-- Lightbox overlay -->
+    <views:LightboxView DataContext="{Binding Lightbox}" Panel.ZIndex="100"/>
+  </Grid>
+</UserControl>

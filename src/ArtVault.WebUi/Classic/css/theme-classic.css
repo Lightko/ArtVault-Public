@@ -1,0 +1,96 @@
+/* Classic gold — explicit defaults so theme switches do not leak accents */
+body.theme-classic {
+  --bg: #0a0a0b;
+  --bg2: #111113;
+  --bg3: #18181c;
+  --border: #2a2a30;
+  --bhi: #454550;
+  --text: #d4d4dc;
+  --dim: #6a6a78;
+  --faint: #3a3a44;
+  --accent: #c8a96e;
+  --red: #c06060;
+  --green: #60a080;
+  --heart: #d46060;
+  --ake: #e8a060;
+  --ww: #60c8c0;
+  --gi: #80c870;
+  --hsr: #c070d8;
+  --zzz: #f0d060;
+}
+body.theme-classic #add-btn {
+  color: #1a1408;
+}
+body.theme-classic #logo .logo-mark {
+  display: none;
+}
+
+/* Profile switcher — equal slots + sliding indicator */
+#profile-switch {
+  display: none;
+  position: relative;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  height: 32px;
+  margin-right: 4px;
+  width: 174px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+body.hybrid-switch-enabled #profile-switch {
+  display: inline-flex;
+}
+#profile-switch .profile-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 33.333333%;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 0;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  transform: translateX(0%);
+  transition:
+    transform 240ms cubic-bezier(.22, .8, .25, 1),
+    border-color 200ms cubic-bezier(.4, 0, .2, 1),
+    background-color 200ms cubic-bezier(.4, 0, .2, 1);
+}
+#profile-switch[data-slot="0"] .profile-indicator { transform: translateX(0%); }
+#profile-switch[data-slot="1"] .profile-indicator { transform: translateX(100%); }
+#profile-switch[data-slot="2"] .profile-indicator { transform: translateX(200%); }
+#profile-switch button {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  width: 33.333333%;
+  min-width: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--dim);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0 6px;
+  cursor: pointer;
+  transition: color 200ms cubic-bezier(.4, 0, .2, 1);
+}
+#profile-switch button.on {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent);
+}
+#profile-switch button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+body.reduced-motion #profile-switch .profile-indicator {
+  transition: none;
+}
+body.reduced-motion #profile-switch button {
+  transition: none;
+}

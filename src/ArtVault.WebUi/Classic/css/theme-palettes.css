@@ -1,0 +1,15 @@
+body[data-color-theme="ash"] {
+  --accent: #b7ac9e;
+}
+
+body[data-color-theme="forest"] {
+  --accent: #8fa08a;
+}
+
+body[data-color-theme="midnight"] {
+  --accent: #a9baff;
+}
+
+body[data-color-theme]:not([data-color-theme="profile"]) #add-btn {
+  color: var(--bg);
+}

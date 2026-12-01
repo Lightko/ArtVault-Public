@@ -1,0 +1,73 @@
+# === Build / IDE ===
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+*.DotSettings.user
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+[Dd]ebug/
+[Rr]elease/
+!docs/**/Release*
+
+# === Releases (kept on disk, not in Git) ===
+/dist/
+
+# === Artifacts / data (never commit real media/DB) ===
+/artifacts/
+/data/
+/Profiles/
+**/ArtVault Data/
+**/uploads/
+**/media/originals/
+**/stage*-data*/
+**/*-validate/
+**/production-migration-backups/
+**/checkpoints/
+**/hybrid-review-*/
+**/production-review-*/
+**/release-*-win-x64/
+
+# === Logs / temp / dumps ===
+*.log
+*.tmp
+*.temp
+*.dmp
+*.mdmp
+**/.staging-*/
+**/WebView2/
+**/EBWebView/
+
+# === Media / databases ===
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.webp
+*.png
+!docs/**/*.png
+!src/**/Assets/**/*.png
+!**/app.ico
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.webm
+*.artvault
+
+# === OS ===
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# === Node (if ever under Native) ===
+node_modules/

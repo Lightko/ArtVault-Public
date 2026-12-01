@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ArtVault.WebUi</RootNamespace>
+    <AssemblyName>ArtVault.WebUi</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Frontend packs copied beside the host output -->
+    <Content Include="Classic\**\*" CopyToOutputDirectory="PreserveNewest" Link="wwwroot\classic\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="Mode18\**\*" CopyToOutputDirectory="PreserveNewest" Link="wwwroot\mode18\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

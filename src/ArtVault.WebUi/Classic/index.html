@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>ARTVAULT</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23c8a96e'/%3E%3Cstop offset='100%25' style='stop-color:%23d4a850'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ccircle cx='50' cy='50' r='20' fill='white' opacity='0.95'/%3E%3Ccircle cx='35' cy='45' r='5' fill='%23d46060' opacity='0.8'/%3E%3Ccircle cx='50' cy='40' r='5' fill='%2360a080' opacity='0.8'/%3E%3Ccircle cx='65' cy='45' r='5' fill='%2360c8c0' opacity='0.8'/%3E%3C/svg%3E">
+<!-- Hybrid: local fonts (offline). Original used Google Fonts CDN. -->
+<link rel="stylesheet" href="/fonts/local-fonts.css">
+<link rel="stylesheet" href="/css/artvault.css?v=1.1.0-fix7">
+<link rel="stylesheet" href="/css/theme-classic.css?v=1.1.0-fix7">
+<link rel="stylesheet" href="/css/theme-mode16.css?v=1.1.0-fix7">
+<link rel="stylesheet" href="/css/theme-mode18.css?v=1.1.0-fix7">
+<link rel="stylesheet" href="/css/theme-palettes.css">
+<link rel="stylesheet" href="/css/hybrid-desktop.css?v=1.1.0-fix7">
+</head>
+<body class="hybrid-desktop hybrid-switch-enabled theme-classic">
+<div id="app">
+  <div id="topbar">
+    <div id="logo" onclick="goNav('home')">ART<span>VAULT</span></div>
+    <nav id="topbar-nav">
+      <button class="tnav" onclick="goNav('all')" id="nall" data-i18n="nav.all">Все арты</button>
+      <button class="tnav" onclick="goNav('games')" id="ngames" data-i18n="nav.games">По играм</button>
+      <button class="tnav" onclick="goNav('cats')" id="ncats" data-i18n="nav.folders">Папки</button>
+      <button class="tnav" onclick="goNav('tags')" id="ntags" data-i18n="nav.tags">Теги</button>
+      <button class="tnav tnav-favs" type="button" onclick="goNav('favs')" id="nfavs"
+              title="Избранное" aria-label="Избранное"
+              data-i18n-title="nav.favs" data-i18n-aria="nav.favs">
+        <svg class="av-heart" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path class="av-heart-outline" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          <path class="av-heart-fill" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+      </button>
+    </nav>
+    <div id="sw"><span class="sico">⌕</span><input id="si" type="text" placeholder="Поиск..." data-i18n-placeholder="search.placeholder" oninput="onSearch()" autocomplete="off"></div>
+    <button id="spoiler-toggle" type="button" class="topbar-icon-btn" aria-pressed="false"
+            title="Раскрыть спойлеры" aria-label="Раскрыть спойлеры"
+            data-i18n-title="spoiler.toggle.off" data-i18n-aria="spoiler.toggle.off">
+      <svg class="ico-spoiler-eye" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path class="eye-outline" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle class="eye-pupil" cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/>
+        <path class="eye-slash" pathLength="1" d="M4 4l16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button id="hidden-toggle" type="button" class="topbar-icon-btn" aria-pressed="false"
+            title="Показать скрытые арты" aria-label="Показать скрытые арты"
+            data-i18n-title="hidden.toggle.off" data-i18n-aria="hidden.toggle.off">
+      <svg class="ico-art-stack" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect class="stack-back" x="6.5" y="3.5" width="13" height="13" rx="1.6" stroke="currentColor" stroke-width="1.5"/>
+        <rect class="stack-front" x="3.5" y="7.5" width="13" height="13" rx="1.6" stroke="currentColor" stroke-width="1.5"/>
+        <path class="stack-mark" d="M6.2 16.2l2.6-2.4 1.8 1.6 2.4-2.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div id="profile-switch" role="tablist" aria-label="Profile">
+      <span class="profile-indicator" aria-hidden="true"></span>
+      <button type="button" role="tab" id="ps-classic" data-profile="artvault.classic" data-slot="0" title="Classic" aria-selected="false">Classic</button>
+      <button type="button" role="tab" id="ps-mode16" data-profile="artvault.16" data-slot="1" title="16+" aria-selected="false">16+</button>
+      <button type="button" role="tab" id="ps-mode18" data-profile="artvault.18" data-slot="2" title="18+" aria-selected="false">18+</button>
+    </div>
+    <button id="settings-btn" type="button" title="Настройки" aria-label="Настройки" aria-pressed="false"
+            data-i18n-title="settings.tooltip" data-i18n-aria="settings.tooltip">
+      <svg class="ico-settings-cog" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"
+           fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+    <button id="add-btn" onclick="openAddModal()" data-i18n="add.button">+ Добавить</button>
+    <div id="win-controls" class="win-controls" aria-label="Window">
+      <button type="button" id="win-min" title="Свернуть" aria-label="Minimize" data-i18n-title="window.min" data-i18n-aria="window.min">
+        <svg class="win-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+          <path d="M2 6.25h8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button type="button" id="win-max" class="win-max" title="Развернуть" aria-label="Maximize" data-state="max" data-i18n-title="window.max" data-i18n-aria="window.max">
+        <svg class="win-ico win-ico-max" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+          <rect x="2.25" y="2.25" width="7.5" height="7.5" rx="0.4" fill="none" stroke="currentColor" stroke-width="1.25"/>
+        </svg>
+        <svg class="win-ico win-ico-restore" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+          <path d="M3.75 4.25h4.5v4.5h-4.5z" fill="none" stroke="currentColor" stroke-width="1.15"/>
+          <path d="M4.75 3.25h4.5v4.5" fill="none" stroke="currentColor" stroke-width="1.15"/>
+        </svg>
+      </button>
+      <button type="button" id="win-close" title="Закрыть" aria-label="Close" data-i18n-title="window.close" data-i18n-aria="window.close">
+        <svg class="win-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+          <path d="M3 3l6 6M9 3L3 9" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="bc">
+    <button id="bc-back" type="button" class="bc-back" onclick="goBack()"
+            title="Назад" aria-label="Назад" aria-disabled="true"
+            data-i18n-title="nav.back" data-i18n-aria="nav.back">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div id="bc-path" class="bc-path"></div>
+  </div>
+  <div id="content-shell">
+    <div id="content"><div class="empty" id="boot-msg"><div class="empty-ico">◌</div><div class="empty-t" data-i18n="boot.loading">Загрузка</div><div class="empty-s" data-i18n="boot.connecting">Подключение к серверу...</div></div></div>
+    <div id="all-drop-overlay" class="all-drop-overlay" hidden aria-hidden="true">
+      <div class="all-drop-overlay-inner" data-i18n="drop.allArts">Отпустите, чтобы добавить во Все арты</div>
+    </div>
+  </div>
+</div>
+<template id="startup-failed"><div class="empty"><div class="empty-ico">⚠</div><div class="empty-t"></div><div class="empty-s"></div></div></template>
+<input type="file" id="import-file" accept=".json,application/json" style="display:none" onchange="importData(event)">
+
+<div id="lb">
+  <button id="lbclose" onclick="closeLB()">×</button>
+  <button id="lbcopy" type="button" hidden aria-label="Копировать изображение" title="Копировать изображение"
+          data-i18n-title="context.copyArt" data-i18n-aria="context.copyArt">⧉</button>
+  <div id="lbhint">← → · колесо — зум · клик — ×2.8</div>
+  <button id="lbprev" onclick="lbStep(-1)" aria-label="Previous" title="Previous"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5L8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="lbnext" onclick="lbStep(1)" aria-label="Next" title="Next"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div id="lbvp" onclick="lbClickZoom(event)"><div id="lbi"></div></div>
+  <div id="lbinfo"><div id="lbtitle"></div><div id="lbmeta"></div><div id="lbctr"></div></div>
+</div>
+<div id="toast"></div>
+<div id="ctx"><div class="ctx-title" id="ctx-title"></div><div id="ctx-body"></div></div>
+<script src="/js/i18n.js?v=1.1.0-fix7"></script>
+<script src="/js/spoiler.js?v=1.1.0-fix7"></script>
+<script src="/js/art-caption.js?v=1.1.0-fix7"></script>
+<script type="module" src="/js/main.js?v=1.1.0-fix7"></script>
+<script src="/js/hybrid-bridge.js?v=1.1.0-fix7"></script>
+<script src="/js/hybrid-lightbox.js?v=1.1.0-fix7"></script>
+<script src="/js/hybrid-profile.js?v=1.1.0-fix7"></script>
+</body>
+</html>

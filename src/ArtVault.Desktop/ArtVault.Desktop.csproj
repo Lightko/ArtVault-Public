@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AssemblyName>ArtVault</AssemblyName>
+    <RootNamespace>ArtVault.Desktop</RootNamespace>
+    <Product>ArtVault</Product>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="app.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ArtVault.Host\ArtVault.Host.csproj" />
+    <ProjectReference Include="..\ArtVault.Infrastructure\ArtVault.Infrastructure.csproj" />
+    <ProjectReference Include="..\ArtVault.Application\ArtVault.Application.csproj" />
+    <ProjectReference Include="..\ArtVault.WebUi\ArtVault.WebUi.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\ArtVault.WebUi\Classic\**\*"
+             Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

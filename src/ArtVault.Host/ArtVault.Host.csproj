@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ArtVault.Host</RootNamespace>
+    <UseWPF>false</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ArtVault.Application\ArtVault.Application.csproj" />
+    <ProjectReference Include="..\ArtVault.Infrastructure\ArtVault.Infrastructure.csproj" />
+    <ProjectReference Include="..\ArtVault.LegacyApiCompatibility\ArtVault.LegacyApiCompatibility.csproj" />
+    <ProjectReference Include="..\ArtVault.WebUi\ArtVault.WebUi.csproj" />
+  </ItemGroup>
+</Project>

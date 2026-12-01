@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ArtVault.LegacyApiCompatibility</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ArtVault.Domain\ArtVault.Domain.csproj" />
+    <ProjectReference Include="..\ArtVault.Application\ArtVault.Application.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,38 @@
+body.theme-mode16 #profile-switch button.on {
+  color: var(--accent);
+  background: transparent;
+  border-color: transparent;
+}
+/* Mode 16+ — warmer copper accent, visually distinct from Classic gold and 18+ rose. */
+body.theme-mode16 {
+  --bg: #0a0a0b;
+  --bg2: #111113;
+  --bg3: #18181c;
+  --border: #2d2a29;
+  --bhi: #514843;
+  --text: #ddd7d3;
+  --dim: #756b66;
+  --faint: #413b38;
+  --accent: #d1845b;
+  --red: #c06060;
+  --green: #60a080;
+  --heart: #d46060;
+  --ake: #e89a62;
+  --ww: #60c8c0;
+  --gi: #80c870;
+  --hsr: #bd78d1;
+  --zzz: #e7c75c;
+}
+body.theme-mode16 #topbar {
+  background: rgba(10, 10, 11, 0.96);
+}
+body.theme-mode16 #add-btn {
+  color: #1d0c04;
+}
+body.theme-mode16 #logo .logo-mark {
+  color: var(--accent);
+  font-size: 17px;
+  letter-spacing: 2px;
+  margin-left: 4px;
+  opacity: 0.92;
+}

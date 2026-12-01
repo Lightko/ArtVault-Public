@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Color x:Key="BgColor">#0A0A0B</Color>
+  <Color x:Key="Bg2Color">#111113</Color>
+  <Color x:Key="Bg3Color">#18181C</Color>
+  <Color x:Key="BorderColor">#2D2A29</Color>
+  <Color x:Key="BorderHiColor">#514843</Color>
+  <Color x:Key="TextColor">#DDD7D3</Color>
+  <Color x:Key="DimColor">#756B66</Color>
+  <Color x:Key="FaintColor">#413B38</Color>
+  <Color x:Key="AccentColor">#D1845B</Color>
+  <Color x:Key="HeartColor">#D46060</Color>
+  <Color x:Key="RedColor">#C06060</Color>
+  <Color x:Key="GreenColor">#60A080</Color>
+
+  <SolidColorBrush x:Key="BgBrush" Color="{StaticResource BgColor}"/>
+  <SolidColorBrush x:Key="Bg2Brush" Color="{StaticResource Bg2Color}"/>
+  <SolidColorBrush x:Key="Bg3Brush" Color="{StaticResource Bg3Color}"/>
+  <SolidColorBrush x:Key="BorderBrushToken" Color="{StaticResource BorderColor}"/>
+  <SolidColorBrush x:Key="BorderHiBrush" Color="{StaticResource BorderHiColor}"/>
+  <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}"/>
+  <SolidColorBrush x:Key="DimBrush" Color="{StaticResource DimColor}"/>
+  <SolidColorBrush x:Key="FaintBrush" Color="{StaticResource FaintColor}"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+  <SolidColorBrush x:Key="HeartBrush" Color="{StaticResource HeartColor}"/>
+  <SolidColorBrush x:Key="OnAccentBrush" Color="#1D0C04"/>
+  <SolidColorBrush x:Key="TopbarBrush" Color="#F50A0A0B"/>
+  <SolidColorBrush x:Key="RedBrush" Color="{StaticResource RedColor}"/>
+</ResourceDictionary>
