@@ -37,7 +37,9 @@ public sealed class HybridMainWindow : Window
     private bool _packageBusy;
     private bool _clipboardBusy;
     private bool _closed;
+    private readonly TaskCompletionSource<bool> _uiReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
+    internal Task<bool> WaitForUiReadyAsync() => _uiReady.Task;
     public bool PackageBusy => _packageBusy;
     public StartupStateMachine Startup { get; } = new();
     public int ColdNavigateCount => _coldNavigateCount;
@@ -104,6 +106,7 @@ public sealed class HybridMainWindow : Window
         Closed += (_, _) =>
         {
             _closed = true;
+            _uiReady.TrySetResult(false);
             _packageCts?.Cancel();
             _startupCts?.Cancel();
             _startupCts?.Dispose();
@@ -215,6 +218,7 @@ public sealed class HybridMainWindow : Window
     {
         if (Startup.IsUiReady || Startup.IsFailed) return;
         Startup.Fail(reason);
+        _uiReady.TrySetResult(false);
         if (_webView.CoreWebView2 is null) return;
         try
         {
@@ -296,6 +300,7 @@ public sealed class HybridMainWindow : Window
                     _appReady = true;
                     Startup.TryTransition(StartupState.SnapshotDelivered);
                     Startup.TryTransition(StartupState.UiReady);
+                    _uiReady.TrySetResult(Startup.IsUiReady);
                     _startupCts?.Cancel();
                     break;
                 case "window.minimize":

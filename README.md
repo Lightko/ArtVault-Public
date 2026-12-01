@@ -4,7 +4,7 @@ ArtVault is a local Windows app for organizing artwork. Browse by game, characte
 
 ## Install
 
-Download `ArtVault-Setup-1.1.5.exe` from [Releases](https://github.com/Lightko/ArtVault-Public/releases/latest). ArtVault runs on Windows 10/11 x64 and requires the Microsoft Edge WebView2 Runtime. To upgrade an existing installation, run Setup in place. The installer keeps your collection and settings.
+Download the Windows installer from [Releases](https://github.com/Lightko/ArtVault-Public/releases/latest). ArtVault runs on Windows 10/11 x64 and requires the Microsoft Edge WebView2 Runtime. To upgrade an existing installation, run Setup in place. The installer keeps your collection and settings.
 
 ## Features
 
@@ -28,4 +28,4 @@ powershell -File tools\PublishRelease.ps1
 
 Run `Start-ArtVault.cmd` to open the packaged build. To build the installer, compile `packaging/ArtVault.iss` with Inno Setup 6.
 
-See the [1.1.5 changelog](docs/CHANGELOG_1.1.5.md) and the [database schema](docs/DATABASE_SCHEMA.md). Bundled fonts have their own notices under [fonts](src/ArtVault.WebUi/Classic/fonts).
+See the [1.1.6 changelog](docs/CHANGELOG_1.1.6.md) and the [database schema](docs/DATABASE_SCHEMA.md). Bundled fonts have their own notices under [fonts](src/ArtVault.WebUi/Classic/fonts).

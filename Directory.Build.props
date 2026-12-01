@@ -8,7 +8,7 @@
     <Product>ArtVault</Product>
     <Authors>Lightko</Authors>
     <Copyright>Copyright © Lightko</Copyright>
-    <Version>1.1.5</Version>
+    <Version>1.1.6</Version>
     <AssemblyVersion>$(Version).0</AssemblyVersion>
     <FileVersion>$(Version).0</FileVersion>
     <InformationalVersion>$(Version)</InformationalVersion>

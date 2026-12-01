@@ -3,7 +3,7 @@
 ; Uninstaller never deletes collection DB/media or bootstrap/settings.
 
 #define MyAppName "ArtVault"
-#define MyAppVersion "1.1.5"
+#define MyAppVersion "1.1.6"
 #define MyAppPublisher "Lightko"
 #define MyAppURL "https://github.com/Lightko/ArtVault-Public"
 #define MyAppExeName "ArtVault.exe"
@@ -46,6 +46,7 @@ WizardStyle=modern
 DirExistsWarning=no
 UsePreviousAppDir=yes
 SetupMutex=Local\Lightko.ArtVault.Setup
+SetupLogging=yes
 CloseApplications=yes
 RestartApplications=no
 InfoBeforeFile=README-user.txt
@@ -57,10 +58,8 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [CustomMessages]
 russian.LaunchAfterInstall=Запустить ArtVault
-russian.DiscoverLegacy=Найти старое хранилище после запуска
 russian.UninstallDataKept=Коллекция и настройки ArtVault сохранены и не были удалены.%n%nКаталог настроек:%n%1
 english.LaunchAfterInstall=Launch ArtVault
-english.DiscoverLegacy=Find existing storage after launch
 english.UninstallDataKept=Your ArtVault collection and settings were kept and were not deleted.%n%nSettings folder:%n%1
 russian.WebView2Required=Установите Microsoft Edge WebView2 Runtime (Evergreen) и повторите установку ArtVault.%n%nhttps://developer.microsoft.com/microsoft-edge/webview2/
 english.WebView2Required=Install Microsoft Edge WebView2 Runtime (Evergreen), then rerun ArtVault Setup.%n%nhttps://developer.microsoft.com/microsoft-edge/webview2/
@@ -80,10 +79,9 @@ Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
-; Finish page checkboxes (pick one if both would start two processes).
+; Legacy discovery is available in Storage settings after the app opens.
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchAfterInstall}"; Flags: nowait postinstall skipifsilent
-Filename: "{app}\{#MyAppExeName}"; Parameters: "--discover-legacy"; Description: "{cm:DiscoverLegacy}"; Flags: nowait postinstall skipifsilent unchecked
 
 [Code]
 const

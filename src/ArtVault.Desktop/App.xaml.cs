@@ -79,9 +79,12 @@ public partial class App : WpfApplication
         base.OnStartup(e);
 
         const string mutexName = @"Local\Lightko.ArtVault";
-        _singleInstanceMutex = new Mutex(true, mutexName, out var createdNew);
+        // The named handle itself is the guard. No thread needs to own the mutex.
+        _singleInstanceMutex = new Mutex(false, mutexName, out var createdNew);
         if (!createdNew)
         {
+            _singleInstanceMutex.Dispose();
+            _singleInstanceMutex = null;
             MessageBox.Show(NativeUiStrings.T("msg.alreadyRunning"), "ArtVault", MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown();
             return;
@@ -327,12 +330,12 @@ public partial class App : WpfApplication
 
     private async Task MaybeOfferLegacyDiscoveryAsync()
     {
-        if (_location is null || _profiles is null) return;
+        if (_location is null || _profiles is null || _window is null) return;
 
         var force = _openLegacyWizard;
         _openLegacyWizard = false;
-        var empty = await IsCollectionEmptyAsync(_location.Provider).ConfigureAwait(true);
-        if (!force && !empty) return;
+        if (!force && !await IsCollectionEmptyAsync(_location.Provider).ConfigureAwait(true)) return;
+        if (!await _window.WaitForUiReadyAsync().ConfigureAwait(true)) return;
 
         if (!force)
         {
@@ -635,7 +638,6 @@ public partial class App : WpfApplication
         }
 
         _profiles?.CloseAsync().GetAwaiter().GetResult();
-        _singleInstanceMutex?.ReleaseMutex();
         _singleInstanceMutex?.Dispose();
         base.OnExit(e);
     }
